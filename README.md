@@ -22,8 +22,25 @@ The system allows a user to select one of four candidates, register the vote, an
 ## 🏗️ Architecture
 
 ```
-<img width="992" height="332" alt="image" src="https://github.com/user-attachments/assets/e1762e3e-3284-4df0-b90c-fab07d42afc9" />
-
+              +-------------+
+              |   4:1 MUX   |
+              +-------------+
+                     |
+                     ▼
+             +----------------+
+             | 2-to-4 Decoder |
+             +----------------+
+                     |
+                     ▼
+             +----------------+
+             | Vote Register  |
+             | (D Flip-Flops) |
+             +----------------+
+                     |
+                     ▼
+             +----------------+
+             | Vote Counter   |
+             +----------------+
 
 ---
 
@@ -96,12 +113,6 @@ The simulation verifies:
 - ✔ Vote registration
 - ✔ Single vote counting using vote button
 - ✔ Reset functionality
-
-
-```md
-<img width="1629" height="914" alt="Screenshot 2026-08-02 201248" src="https://github.com/user-attachments/assets/8fa461eb-6270-4138-acf1-611e43d74bbc" />
-
-```
 
 ---
 
