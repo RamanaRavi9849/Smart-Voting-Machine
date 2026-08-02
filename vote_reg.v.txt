@@ -1,0 +1,10 @@
+module vote_reg(
+    input clk,rst,
+    input [3:0] y,
+    output [3:0] v
+    );
+ d_ff dff0(.d(y[0]), .clk(clk), .rst(rst), .q(v[0]));
+d_ff dff1(.d(y[1]), .clk(clk), .rst(rst), .q(v[1]));
+d_ff dff2(.d(y[2]), .clk(clk), .rst(rst), .q(v[2]));
+d_ff dff3(.d(y[3]), .clk(clk), .rst(rst), .q(v[3]));
+endmodule

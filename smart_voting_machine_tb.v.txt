@@ -1,0 +1,81 @@
+module smart_vote_machine_tb;
+    reg clk;
+    reg rst;
+    reg en_global;
+    reg [7:0] d;
+    reg [1:0] sel;
+    reg vote_btn;
+    wire [3:0] vote;
+    wire [1:0] count;
+
+    smart_voting_machine DUT (
+        .clk(clk),
+        .rst(rst),
+        .en_global(en_global),
+        .d(d),
+        .sel(sel),
+        .vote_btn(vote_btn),
+        .vote(vote),
+        .count(count)
+    );
+    always #5 clk = ~clk;
+
+    initial
+    begin
+        clk = 0;
+        rst = 1;
+        en_global = 0;
+
+        // Four 2-bit candidates
+        // Candidate0 = 00
+        // Candidate1 = 01
+        // Candidate2 = 10
+        // Candidate3 = 11
+        d = 8'b11100100;
+
+        sel = 2'b00;
+
+        // Reset
+        #20;
+        rst = 0;
+
+        // Enable decoder
+        en_global = 1;
+        // Candidate 0
+        sel = 2'b00;
+        #10;
+        vote_btn=1;
+        #10;
+        vote_btn=0;
+        // Candidate 1
+        sel = 2'b01;
+        #10;
+        vote_btn=1;
+        #10;
+        vote_btn=0;
+        // Candidate 2
+        sel = 2'b10;
+        #10;
+        vote_btn=1;
+        #10;
+        vote_btn=0;
+        // Candidate 3
+        sel = 2'b11;
+        #10;
+        vote_btn=1;
+        #10;
+        vote_btn=0;
+        // Disable voting
+        en_global = 0;
+        #20;
+        // Reset   
+        rst = 1;
+        #20;
+
+        rst = 0;
+        #20;
+
+        $finish;
+    end
+
+endmodule

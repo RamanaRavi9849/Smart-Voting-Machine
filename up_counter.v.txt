@@ -1,0 +1,18 @@
+module up_counter_1(
+    input clk,
+    input rst,
+    input vote_en,
+    output reg [1:0] count
+);
+
+always @(posedge clk or posedge rst)
+begin
+    if (rst)
+        count <= 2'b00;
+    else if (vote_en)
+        count <= count + 1'b1;
+    else
+        count <= count;   
+end
+
+endmodule

@@ -1,0 +1,47 @@
+module smart_voting_machine(
+    input        clk,
+    input        rst,
+    input        en_global,
+    input        vote_btn,
+    input  [7:0] d,
+    input  [1:0] sel,
+
+    output [3:0] vote,
+    output [1:0] count
+);
+
+wire [1:0] mux_out;
+wire [3:0] decoder_out;
+wire       vote_en;
+
+// MUX Instantiation
+mux_4_to_1 U1 (
+    .d(d),
+    .sel(sel),
+    .y(mux_out)
+);
+
+// Decoder Instantiation
+decoder_2to4 U2 (
+    .A(mux_out),
+    .EN_GLOBAL(en_global),
+    .out(decoder_out)
+);
+
+// Vote Register Instantiation
+vote_reg U3 (
+    .clk(clk),
+    .rst(rst),
+    .y(decoder_out),
+    .v(vote)
+);
+
+// Counter Instantiation
+up_counter_1 U4 (
+    .clk(clk),
+    .rst(rst),
+    .vote_en(vote_btn),
+    .count(count)
+);
+
+endmodule
